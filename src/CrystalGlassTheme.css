@@ -1,0 +1,241 @@
+/* Big Collection BD — Crystal Glass UI
+   Visual-only theme layer. Existing component structure, routes, data and workflows stay unchanged. */
+:root {
+  color-scheme: light;
+  --glass-ink: #17324d;
+  --glass-muted: #5f7287;
+  --glass-line: rgba(255,255,255,.72);
+  --glass-surface: rgba(255,255,255,.58);
+  --glass-surface-strong: rgba(255,255,255,.78);
+  --glass-shadow: 0 16px 42px rgba(32,67,104,.11), inset 0 1px 0 rgba(255,255,255,.88);
+  --glass-orange: #f47b20;
+}
+html, body, #root { min-height: 100%; }
+body {
+  background:
+    radial-gradient(ellipse at 8% 4%, rgba(255,190,133,.42), transparent 34%),
+    radial-gradient(ellipse at 88% 8%, rgba(125,190,255,.38), transparent 32%),
+    radial-gradient(ellipse at 70% 92%, rgba(184,165,255,.25), transparent 35%),
+    linear-gradient(135deg,#eaf3fb 0%,#f8f5f0 48%,#eaf2fb 100%);
+  background-attachment: fixed;
+  color: var(--glass-ink);
+}
+.admin-app {
+  min-height: 100vh;
+  color: var(--glass-ink) !important;
+  background: transparent !important;
+}
+.admin-app .main-content {
+  background: transparent !important;
+  color: var(--glass-ink) !important;
+}
+.admin-app .sidebar {
+  background: linear-gradient(160deg,rgba(19,48,76,.84),rgba(14,36,59,.76)) !important;
+  color: #fff !important;
+  border-right: 1px solid rgba(255,255,255,.2);
+  box-shadow: 12px 0 42px rgba(20,47,75,.16), inset -1px 0 rgba(255,255,255,.12) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(155%);
+  backdrop-filter: blur(28px) saturate(155%);
+}
+.admin-app .logo-icon {
+  border: 1px solid rgba(255,255,255,.5);
+  box-shadow: 0 6px 20px rgba(244,123,32,.25), inset 0 1px rgba(255,255,255,.65);
+}
+.admin-app .nav-item {
+  border: 1px solid transparent;
+  transition: background .2s ease,border-color .2s ease,transform .2s ease,box-shadow .2s ease;
+}
+.admin-app .nav-item:hover {
+  background: rgba(255,255,255,.13) !important;
+  border-color: rgba(255,255,255,.18);
+  transform: translateX(2px);
+}
+.admin-app .nav-item.active {
+  background: linear-gradient(120deg,rgba(244,123,32,.94),rgba(255,169,93,.78)) !important;
+  border-color: rgba(255,255,255,.38);
+  box-shadow: 0 8px 24px rgba(244,123,32,.24),inset 0 1px rgba(255,255,255,.38) !important;
+}
+.admin-app .menu-button,
+.admin-app .mobile-bottom-nav {
+  background: rgba(255,255,255,.68) !important;
+  color: var(--glass-ink) !important;
+  border: 1px solid rgba(255,255,255,.85) !important;
+  box-shadow: 0 10px 28px rgba(27,57,88,.14),inset 0 1px rgba(255,255,255,.95) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(165%);
+  backdrop-filter: blur(24px) saturate(165%);
+}
+.admin-app .mobile-bottom-nav-item { color: #526a82 !important; }
+.admin-app .mobile-bottom-nav-item.active {
+  color: #a94d0b !important;
+  background: rgba(244,123,32,.14) !important;
+}
+.admin-app .mobile-bottom-nav-item.active svg { color: #d96612 !important; }
+
+/* Shared glass surfaces across all authenticated sections */
+.admin-app .stat-card,
+.admin-app .panel,
+.admin-app .card,
+.admin-app .content-card,
+.admin-app .form-card,
+.admin-app .table-card,
+.admin-app .section-card,
+.admin-app .modern-stat,
+.admin-app .dashboard-chart-card,
+.admin-app .dashboard-table-card,
+.admin-app .sales-card,
+.admin-app .sales-section,
+.admin-app .cart-section,
+.admin-app .report-card,
+.admin-app .report-stat-card,
+.admin-app .settings-form,
+.admin-app .customer-form-box,
+.admin-app .invoice-list-card,
+.admin-app .products-page > *,
+.admin-app .customers-page > *,
+.admin-app .reports-page > *,
+.admin-app .settings-page > * {
+  background: var(--glass-surface) !important;
+  border: 1px solid var(--glass-line) !important;
+  border-radius: 18px !important;
+  box-shadow: var(--glass-shadow) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  backdrop-filter: blur(22px) saturate(150%);
+}
+.admin-app .dashboard-modern .modern-stat,
+.admin-app .dashboard-chart-card,
+.admin-app .dashboard-table-card {
+  background: rgba(255,255,255,.62) !important;
+}
+.admin-app h1,.admin-app h2,.admin-app h3,.admin-app h4,
+.admin-app label,.admin-app strong { color: #17324d; }
+.admin-app p,.admin-app small,.admin-app .muted { color: var(--glass-muted); }
+.admin-app .dashboard-heading h1,
+.admin-app .chart-header h2,
+.admin-app .table-card-header h2 { color: #17324d !important; }
+.admin-app .dashboard-date,
+.admin-app .count-badge,
+.admin-app .dashboard-section-icon {
+  background: rgba(255,255,255,.66) !important;
+  border: 1px solid rgba(255,255,255,.82);
+  box-shadow: inset 0 1px rgba(255,255,255,.9);
+}
+
+/* Controls retain clear contrast and familiar action colors */
+.admin-app input,.admin-app select,.admin-app textarea {
+  color: #17324d !important;
+  background: rgba(255,255,255,.82) !important;
+  border: 1px solid rgba(135,160,185,.36) !important;
+  border-radius: 11px !important;
+  box-shadow: inset 0 1px 3px rgba(32,67,104,.045);
+}
+.admin-app input::placeholder,.admin-app textarea::placeholder { color: #8092a5; }
+.admin-app input:focus,.admin-app select:focus,.admin-app textarea:focus {
+  outline: 3px solid rgba(244,123,32,.14) !important;
+  border-color: rgba(244,123,32,.75) !important;
+}
+.admin-app button:not(.nav-item):not(.menu-button):not(.mobile-bottom-nav-item) {
+  transition: box-shadow .18s ease,transform .18s ease,filter .18s ease;
+}
+.admin-app button.primary,.admin-app .primary-button,.admin-app .submit-button,
+.admin-app .save-button,.admin-app .print-button,.admin-app .action-button,
+.admin-app .complete-sale-button {
+  border: 1px solid rgba(255,255,255,.38) !important;
+  box-shadow: 0 7px 18px rgba(214,101,22,.2),inset 0 1px rgba(255,255,255,.24);
+}
+.admin-app button:focus-visible { outline: 3px solid rgba(244,123,32,.35); outline-offset: 2px; }
+
+/* Tables intentionally use near-opaque cells for legibility over glass */
+.admin-app table { border-collapse: separate; border-spacing: 0; }
+.admin-app table thead th,
+.admin-app table th {
+  color: #314a63 !important;
+  background: rgba(235,243,250,.94) !important;
+  border-color: rgba(117,143,168,.22) !important;
+  font-weight: 700;
+}
+.admin-app table tbody td,
+.admin-app table td {
+  color: #40566d !important;
+  background: rgba(255,255,255,.76);
+  border-color: rgba(117,143,168,.18) !important;
+}
+.admin-app table tbody tr:hover td { background: rgba(255,246,236,.94); }
+.admin-app table td strong { color: #17324d !important; }
+.admin-app .dashboard-table th { background: rgba(235,243,250,.96) !important; }
+.admin-app .dashboard-table td { background: rgba(255,255,255,.76) !important; }
+.admin-app .dashboard-table td strong { color: #17324d !important; }
+
+/* Invoice list gets glass; the actual A4 invoice remains pure white for print. */
+.admin-app .invoice-page:not(.ios-safari-print-page) {
+  background: transparent !important;
+}
+.admin-app .invoice-list-card {
+  background: rgba(255,255,255,.68) !important;
+}
+.admin-app .invoice-list-row:not(.invoice-list-heading) > div {
+  background: rgba(255,255,255,.72);
+  color: #344b62;
+}
+.admin-app .invoice-list-heading,
+.admin-app .invoice-list-heading > div {
+  background: #17324d !important;
+  color: #fff !important;
+}
+.admin-app .invoice-paper,
+.admin-app .ios-safari-print {
+  background: #fff !important;
+  color: #111 !important;
+  border-color: #d5dbe2 !important;
+  box-shadow: 0 14px 42px rgba(24,45,67,.12);
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+.admin-app .invoice-paper *,
+.admin-app .ios-safari-print * { color: #111; }
+
+/* Mobile glass navigation and touch-friendly controls */
+@media (max-width: 700px) {
+  .admin-app .sidebar {
+    background: linear-gradient(160deg,rgba(19,48,76,.94),rgba(14,36,59,.9)) !important;
+    -webkit-backdrop-filter: blur(30px) saturate(160%);
+    backdrop-filter: blur(30px) saturate(160%);
+  }
+  .admin-app .mobile-bottom-nav {
+    background: rgba(255,255,255,.78) !important;
+    border: 1px solid rgba(255,255,255,.92) !important;
+    box-shadow: 0 12px 34px rgba(25,54,84,.18),inset 0 1px rgba(255,255,255,.95) !important;
+  }
+  .admin-app .menu-button {
+    background: rgba(255,255,255,.82) !important;
+    border: 1px solid rgba(255,255,255,.95) !important;
+  }
+  .admin-app .stat-card,.admin-app .panel,.admin-app .card,
+  .admin-app .content-card,.admin-app .form-card,.admin-app .table-card,
+  .admin-app .section-card,.admin-app .modern-stat,
+  .admin-app .dashboard-chart-card,.admin-app .dashboard-table-card {
+    border-radius: 15px !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .admin-app *, .admin-app *::before, .admin-app *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+}
+
+/* Printing must never inherit glass transparency, blur, or shadows. */
+@media print {
+  body { background: #fff !important; }
+  .admin-app,.admin-app .main-content,.admin-app .invoice-page {
+    background: #fff !important;
+  }
+  .admin-app .invoice-paper,.admin-app .ios-safari-print {
+    background: #fff !important;
+    color: #111 !important;
+    box-shadow: none !important;
+    border: 0 !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+}

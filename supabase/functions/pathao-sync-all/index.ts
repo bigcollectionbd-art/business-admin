@@ -111,7 +111,7 @@ Deno.serve(async (req: Request) => {
           const previousStatus = String(parcel.order_status_slug || parcel.order_status || "").toLowerCase().replace(/[^a-z]/g, "");
           const currentStatus = String(orderStatusSlug || orderStatus || "").toLowerCase().replace(/[^a-z]/g, "");
           const statusNotifications = {
-            delivered: { title: "Pathao Parcel Delivered", body: `${parcel.invoice_no} parcel has been delivered.` },
+            delivered: { title: "Big Collection BD", body: `${parcel.invoice_no} parcel has been delivered.` },
             onhold: { title: "Pathao Parcel On Hold", body: `${parcel.invoice_no} parcel is now On Hold.` },
             returned: { title: "Pathao Parcel Returned", body: `${parcel.invoice_no} parcel has been returned.` },
             paidreturn: { title: "Pathao Parcel Returned", body: `${parcel.invoice_no} parcel has been returned.` },

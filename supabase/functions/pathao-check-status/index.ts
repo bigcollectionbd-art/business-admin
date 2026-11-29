@@ -82,7 +82,7 @@ Deno.serve(async (req) => {
     if (updateError) throw new Error("Pathao status was received but could not be saved.");
 
     const notificationByStatus: Record<string, { title: string; message: string }> = {
-      delivered: { title: "Pathao Parcel Delivered", message: `${parcel.invoice_no || saleId} parcel has been delivered.` },
+      delivered: { title: "Big Collection BD", message: `${parcel.invoice_no || saleId} parcel has been delivered.` },
       onhold: { title: "Pathao Parcel On Hold", message: `${parcel.invoice_no || saleId} parcel is now On Hold.` },
       returned: { title: "Pathao Parcel Returned", message: `${parcel.invoice_no || saleId} parcel has been returned.` },
       paidreturn: { title: "Pathao Parcel Returned", message: `${parcel.invoice_no || saleId} parcel has been returned.` },

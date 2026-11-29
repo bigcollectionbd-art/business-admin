@@ -93,7 +93,23 @@ body {
 .admin-app .products-page > *,
 .admin-app .customers-page > *,
 .admin-app .reports-page > *,
-.admin-app .settings-page > * {
+.admin-app .settings-page > *,
+.admin-app .sales-page .products-section,
+.admin-app .sales-page .cart-section,
+.admin-app .sales-page .customer-form,
+.admin-app .sales-page .sale-summary,
+.admin-app .sales-page .orders-management,
+.admin-app .products-page .products-table,
+.admin-app .products-page .products-row,
+.admin-app .customers-page .customers-table-box,
+.admin-app .customers-page .customers-table,
+.admin-app .expenses-page .expenses-summary,
+.admin-app .expenses-page .expenses-table,
+.admin-app .reports-page .reports-grid,
+.admin-app .settings-page .settings-section,
+.admin-app .invoice-page .invoice-list-card,
+.admin-app .dashboard-modern .dashboard-chart-card,
+.admin-app .dashboard-modern .dashboard-table-card {
   background: var(--glass-surface) !important;
   border: 1px solid var(--glass-line) !important;
   border-radius: 18px !important;
@@ -238,4 +254,58 @@ body {
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
   }
+}
+
+/* Real page-specific component surfaces used by this app */
+.admin-app .sales-page .sales-card,
+.admin-app .sales-page .cart-section,
+.admin-app .sales-page .customer-form,
+.admin-app .sales-page .sale-summary,
+.admin-app .sales-page .orders-management,
+.admin-app .products-page .products-table,
+.admin-app .customers-page .customers-table-box,
+.admin-app .expenses-page .expenses-summary,
+.admin-app .expenses-page .expenses-table-wrap,
+.admin-app .reports-page .report-card,
+.admin-app .settings-page .settings-section,
+.admin-app .invoice-page .invoice-list-card {
+  background: rgba(255,255,255,.64) !important;
+  border: 1px solid rgba(255,255,255,.82) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 16px 42px rgba(32,67,104,.11), inset 0 1px 0 rgba(255,255,255,.9) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(155%);
+  backdrop-filter: blur(22px) saturate(155%);
+}
+.admin-app .sales-page .product-item,
+.admin-app .sales-page .cart-item,
+.admin-app .customers-page .customer-form-box,
+.admin-app .settings-page .user-management-section,
+.admin-app .settings-page .backup-section {
+  background: rgba(255,255,255,.55) !important;
+  border: 1px solid rgba(255,255,255,.75) !important;
+  border-radius: 14px !important;
+}
+.admin-app .products-page .products-row,
+.admin-app .customers-page .customers-table th,
+.admin-app .customers-page .customers-table td,
+.admin-app .expenses-page .expenses-table th,
+.admin-app .expenses-page .expenses-table td,
+.admin-app .reports-page .recent-sales-table th,
+.admin-app .reports-page .recent-sales-table td {
+  color: #304a63 !important;
+  border-color: rgba(117,143,168,.2) !important;
+}
+.admin-app .products-page .products-header-row,
+.admin-app .customers-page .customers-table thead,
+.admin-app .expenses-page .expenses-table thead,
+.admin-app .reports-page .recent-sales-table thead {
+  background: rgba(235,243,250,.95) !important;
+}
+.admin-app .sales-page .form-group input,
+.admin-app .sales-page .form-group select,
+.admin-app .sales-page .form-group textarea,
+.admin-app .settings-page input,
+.admin-app .settings-page select,
+.admin-app .settings-page textarea {
+  background: rgba(255,255,255,.86) !important;
 }

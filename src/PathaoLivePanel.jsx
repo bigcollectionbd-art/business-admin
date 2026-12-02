@@ -7,7 +7,7 @@ const groups = [
   { key: "pending", title: "Pickup বাকি", desc: "বুকিং হয়েছে, এখনো সংগ্রহ হয়নি", icon: Clock3 },
   { key: "cancelled", title: "Pickup Cancelled", desc: "Pickup বাতিল হয়েছে—আলাদা করে দেখানো হচ্ছে", icon: XCircle },
   { key: "picked", title: "Pickup সম্পন্ন", desc: "Pathao পার্সেল সংগ্রহ করেছে", icon: PackageCheck },
-  { key: "transit", title: "ডেলিভারির পথে", desc: "পার্সেল গন্তব্যের পথে", icon: Truck },
+  { key: "transit", title: "In Transit", desc: "পার্সেল গন্তব্যের পথে", icon: Truck },
   { key: "hold", title: "Hold-এ আছে", desc: "ডেলিভারি সাময়িকভাবে আটকে আছে", icon: PauseCircle },
   { key: "assigned", title: "ডেলিভারির জন্য অ্যাসাইন", desc: "রাইডার/ডেলিভারি হাবে আছে—এখনো Delivered নয়", icon: Truck },
   { key: "delivered", title: "ডেলিভারি সম্পন্ন", desc: "কাস্টমারের কাছে পৌঁছেছে", icon: CheckCircle2 },
@@ -22,6 +22,7 @@ function classify(parcel) {
   if (/\b(delivered|delivery completed|successfully delivered)\b/.test(raw)) return "delivered";
   if (/ready for delivery|assigned for delivery|out for delivery|delivery assigned/.test(raw)) return "assigned";
   if (/hold|exception|damage|lost/.test(raw)) return "hold";
+  if (/\bat sorting hub\b/.test(raw)) return "picked";
   if (/\b(picked|picked up|pickup complete|pickup completed|pickup done|collected)\b|received at pickup hub/.test(raw) && !/pending|assigned for pickup|pickup pending/.test(raw)) return "picked";
   if (/transit|out for delivery|received at|hub|sorting|assigned for delivery/.test(raw)) return "transit";
   return "pending";

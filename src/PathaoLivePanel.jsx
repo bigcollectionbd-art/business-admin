@@ -173,6 +173,7 @@ export default function PathaoLivePanel() {
         ? parcelHistory.filter(h => h.event_at && new Date(h.event_at).getTime() <= new Date(returnStartEvent.event_at).getTime())
         : parcelHistory.filter(h => !isMerchantReturnProgressStatus(h))
       : parcelHistory;
+    const displayedHistory = hs.filter(h => h.event_time_source === "pathao_reported");
     const fallbackReturnStatus = [p.order_status, p.order_status_slug]
       .find(status => status && !isMerchantReturnProgressStatus({ order_status: status }));
     const displayedCurrentStatus = isReturnParcel
@@ -184,7 +185,8 @@ export default function PathaoLivePanel() {
     const items = saleItems.filter(item => item.sale_id === p.sale_id);
     const totalQty = items.reduce((sum, item) => sum + Number(item.quantity || 0), 0);
     const delivered = hs.find(h => h.event_time_source !== "initial_snapshot" && /\b(delivered|delivery completed|successfully delivered)\b/i.test([h.order_status,h.order_status_slug].filter(Boolean).join(" ").replaceAll("_", " ")));
-    const pickup = hs.find(h => h.event_time_source !== "initial_snapshot" && /picked|pickup complete|pickup done|collected/i.test([h.order_status,h.order_status_slug].filter(Boolean).join(" ").replaceAll("_", " ")));
+    const pickup = hs.find(h => h.event_time_source === "pathao_reported" && /\bat sorting hub\b/i.test([h.order_status,h.order_status_slug].filter(Boolean).join(" ").replaceAll("_", " ")))
+      || hs.find(h => h.event_time_source === "pathao_reported" && /picked|pickup complete|pickup done|collected/i.test([h.order_status,h.order_status_slug].filter(Boolean).join(" ").replaceAll("_", " ")));
     return <div className="pathao-full-details">
       <section className="pathao-detail-section">
         <h4>Customer & Parcel Details</h4>
@@ -209,7 +211,7 @@ export default function PathaoLivePanel() {
       </section>
       <section className="pathao-detail-section pathao-history-timeline">
         <h4>Status History</h4>
-        {hs.length ? hs.map((h,i) => <div key={h.id || i}><span>{h.order_status || h.order_status_slug || "Status"}</span><small>{h.event_time_source === "initial_snapshot" ? "তারিখ পাওয়া যায়নি" : fmt(h.event_at)} · {h.event_time_source === "pathao_reported" ? "Pathao reported" : h.event_time_source === "initial_snapshot" ? "Initial snapshot" : "System observed"}</small></div>) : <small>কোনো Status History পাওয়া যায়নি।</small>}
+        {displayedHistory.length ? displayedHistory.map((h,i) => <div key={h.id || i}><span>{h.order_status || h.order_status_slug || "Status"}</span><small>{fmt(h.event_at)}</small></div>) : <small>কোনো Status History পাওয়া যায়নি।</small>}
       </section>
     </div>;
   }

@@ -279,3 +279,20 @@
     overflow-wrap: anywhere;
   }
 }
+
+
+/* Products page only: consistent black action buttons with white labels. */
+.products-page button,
+.products-page button:hover,
+.products-page button:focus,
+.products-page button:active,
+.products-page button:disabled {
+  background: #111 !important;
+  background-color: #111 !important;
+  color: #fff !important;
+  border-color: #111 !important;
+}
+
+.products-page button svg {
+  color: #fff !important;
+}

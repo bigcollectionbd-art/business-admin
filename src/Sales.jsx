@@ -692,6 +692,14 @@ function Sales() {
                     key={item.id}
                   >
 
+                    <div className="cart-item-thumbnail">
+                      {item.image_url ? (
+                        <img src={item.image_url} alt={item.name} />
+                      ) : (
+                        <PackageIcon />
+                      )}
+                    </div>
+
                     <div className="cart-item-info">
 
                       <strong>

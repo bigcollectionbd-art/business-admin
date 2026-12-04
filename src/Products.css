@@ -247,3 +247,35 @@
     width: 100%;
   }
 }
+
+
+/* Desktop/tablet: let product columns share the available width.
+   Narrow viewports keep scrolling inside the table, never the whole page. */
+@media (min-width: 701px) {
+  .products-page {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .products-table {
+    width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+  }
+
+  .products-row {
+    width: 100%;
+    min-width: 640px;
+    grid-template-columns:
+      minmax(210px, 2.3fr)
+      minmax(75px, 0.8fr)
+      minmax(100px, 1.1fr)
+      minmax(100px, 1.1fr)
+      minmax(55px, 0.65fr)
+      minmax(70px, 0.8fr);
+  }
+
+  .products-row > div {
+    overflow-wrap: anywhere;
+  }
+}

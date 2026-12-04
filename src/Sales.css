@@ -1571,3 +1571,9 @@
     grid-row: 3 !important;
   }
 }
+
+
+/* Slightly raise the cart thumbnail without changing the approved layout */
+.cart-item-thumbnail {
+  transform: translateY(-6px) !important;
+}

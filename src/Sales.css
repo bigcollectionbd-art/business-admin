@@ -1385,3 +1385,91 @@
     margin-top: 8px !important;
   }
 }
+
+
+/* Approved Sales cart layout: image left, full-width product details right */
+.cart-item {
+  display: grid !important;
+  grid-template-columns: 54px minmax(0, 1fr) 32px !important;
+  grid-template-rows: auto auto !important;
+  align-items: center !important;
+  column-gap: 10px !important;
+  row-gap: 8px !important;
+}
+
+.cart-item-thumbnail {
+  grid-column: 1 !important;
+  grid-row: 1 / span 2 !important;
+  width: 54px !important;
+  height: 54px !important;
+  align-self: center !important;
+}
+
+.cart-item-info {
+  grid-column: 2 / 4 !important;
+  grid-row: 1 !important;
+  min-width: 0 !important;
+  width: 100% !important;
+  overflow: visible !important;
+}
+
+.cart-item-info strong {
+  display: block !important;
+  width: 100% !important;
+  white-space: normal !important;
+  overflow: visible !important;
+  overflow-wrap: anywhere !important;
+  word-break: normal !important;
+  text-overflow: clip !important;
+}
+
+.cart-item-info span {
+  display: block !important;
+  white-space: nowrap !important;
+}
+
+.cart-item .quantity-control {
+  grid-column: 2 !important;
+  grid-row: 2 !important;
+  justify-self: start !important;
+  margin-top: 0 !important;
+}
+
+.cart-item .remove-item {
+  grid-column: 3 !important;
+  grid-row: 2 !important;
+  justify-self: end !important;
+  float: none !important;
+  margin-top: 0 !important;
+}
+
+@media (max-width: 650px) {
+  .cart-item {
+    grid-template-columns: 48px minmax(0, 1fr) 32px !important;
+    grid-template-rows: auto auto !important;
+    column-gap: 9px !important;
+    row-gap: 8px !important;
+  }
+
+  .cart-item-thumbnail {
+    grid-column: 1 !important;
+    grid-row: 1 / span 2 !important;
+    width: 48px !important;
+    height: 48px !important;
+  }
+
+  .cart-item-info {
+    grid-column: 2 / 4 !important;
+    grid-row: 1 !important;
+  }
+
+  .cart-item .quantity-control {
+    grid-column: 2 !important;
+    grid-row: 2 !important;
+  }
+
+  .cart-item .remove-item {
+    grid-column: 3 !important;
+    grid-row: 2 !important;
+  }
+}

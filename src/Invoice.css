@@ -1149,19 +1149,20 @@
 }
 
 
-/* Invoices page only: black styling for invoice management actions.
-   Preserve the original colors of Back, Print Invoice, and Already Book controls. */
-.invoice-page button:not(.print-button):not([class*="back"]):not([class*="book"]),
-.invoice-page button:not(.print-button):not([class*="back"]):not([class*="book"]):hover,
-.invoice-page button:not(.print-button):not([class*="back"]):not([class*="book"]):focus,
-.invoice-page button:not(.print-button):not([class*="back"]):not([class*="book"]):active,
-.invoice-page button:not(.print-button):not([class*="back"]):not([class*="book"]):disabled {
+/* Invoices page only: black styling for standard action buttons.
+   Preserve Back (secondary-button), Print Invoice, and Pathao Booking/Already Book
+   (the Pathao control uses its own inline brand-red background). */
+.invoice-page button:not(.secondary-button):not(.print-button):not([style*="background-color"]),
+.invoice-page button:not(.secondary-button):not(.print-button):not([style*="background-color"]):hover,
+.invoice-page button:not(.secondary-button):not(.print-button):not([style*="background-color"]):focus,
+.invoice-page button:not(.secondary-button):not(.print-button):not([style*="background-color"]):active,
+.invoice-page button:not(.secondary-button):not(.print-button):not([style*="background-color"]):disabled {
   background: #111 !important;
   background-color: #111 !important;
   color: #fff !important;
   border-color: #111 !important;
 }
 
-.invoice-page button:not(.print-button):not([class*="back"]):not([class*="book"]) svg {
+.invoice-page button:not(.secondary-button):not(.print-button):not([style*="background-color"]) svg {
   color: #fff !important;
 }

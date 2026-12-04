@@ -49,16 +49,20 @@
   font-size: 13px;
 }
 
-.products-table {
+ .products-table {
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
   overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
   background: #fff;
   border: 1px solid #ddd;
   border-radius: 8px;
 }
 
-.products-row {
-  min-width: 900px;
+ .products-row {
+  min-width: 1000px;
   display: grid;
   grid-template-columns: 2.3fr 1fr 1.2fr 1.2fr 0.7fr 0.8fr;
   align-items: center;

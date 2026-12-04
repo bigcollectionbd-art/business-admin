@@ -39,14 +39,19 @@
   font-weight: 700;
 }
 
-.invoice-list-table {
+ .invoice-list-table {
+  display: block;
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
   border: 1px solid #222;
   overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
 }
 
-.invoice-list-row {
-  min-width: 950px;
+ .invoice-list-row {
+  min-width: 1150px;
   display: grid;
   grid-template-columns: 1.1fr 0.9fr 1.2fr 1fr 1.5fr 0.9fr 0.7fr;
   align-items: center;

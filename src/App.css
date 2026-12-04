@@ -92,6 +92,8 @@ nav {
 /* Main */
 
 .main-content {
+  min-width: 0;
+  box-sizing: border-box;
   margin-left: 250px;
   width: calc(100% - 250px);
   min-height: 100vh;
@@ -1194,4 +1196,21 @@ nav {
   .startup-loader span {
     animation: none;
   }
+}
+
+
+/* Let the authenticated admin app use the full viewport.
+   The starter #root width was fixed at 1126px, clipping wide admin tables. */
+#root:has(> .admin-app) {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  text-align: left;
+  border: 0;
+}
+
+.admin-app {
+  width: 100%;
+  min-width: 0;
 }

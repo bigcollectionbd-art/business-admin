@@ -39,14 +39,19 @@
   font-weight: 700;
 }
 
-.invoice-list-table {
+ .invoice-list-table {
+  display: block;
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
   border: 1px solid #222;
   overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
 }
 
-.invoice-list-row {
-  min-width: 950px;
+ .invoice-list-row {
+  min-width: 1150px;
   display: grid;
   grid-template-columns: 1.1fr 0.9fr 1.2fr 1fr 1.5fr 0.9fr 0.7fr;
   align-items: center;
@@ -522,5 +527,40 @@
 
   .invoice-parcel-label {
     bottom: 8mm !important;
+  }
+}
+
+
+/* Desktop/tablet: fit invoice list columns to the available content width.
+   On narrower screens only this table scrolls horizontally. */
+@media (min-width: 701px) {
+  .invoice-page,
+  .invoice-list-card {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .invoice-list-table {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+  }
+
+  .invoice-list-row {
+    width: 100%;
+    min-width: 723px;
+    grid-template-columns:
+      minmax(110px, 1.05fr)
+      minmax(85px, 0.8fr)
+      minmax(120px, 1.2fr)
+      minmax(105px, 1fr)
+      minmax(140px, 1.5fr)
+      minmax(85px, 0.8fr)
+      minmax(78px, 0.7fr);
+  }
+
+  .invoice-list-row > div {
+    overflow-wrap: anywhere;
   }
 }

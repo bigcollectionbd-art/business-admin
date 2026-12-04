@@ -58,8 +58,8 @@
   .dashboard-main-grid, .dashboard-bottom-grid { grid-template-columns: minmax(0, 1fr) !important; gap: 12px; }
   .dashboard-chart-card, .dashboard-table-card, .report-card { min-width: 0; padding: 12px; }
   .payment-chart { grid-template-columns: minmax(0, 1fr) !important; }
-  .dashboard-table-wrap, .recent-sales-table-wrap, .customers-table-wrap,
-  .products-table, .user-table-wrapper { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+   .dashboard-table-wrap, .recent-sales-table-wrap, .customers-table-wrap,
+  .products-table, .invoice-list-table, .user-table-wrapper { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
   .sales-page { padding: 0 0 18px !important; }
   .sales-grid { grid-template-columns: minmax(0, 1fr) !important; gap: 12px; }
   .sales-card, .sales-section, .cart-section { min-width: 0; width: 100%; }
@@ -79,7 +79,9 @@
 
   /* Keep the A4 invoice proportional, aligned to the mobile viewport, and fully visible horizontally. */
   .invoice-page { padding: 8px 6px 16px !important; overflow-x: hidden; }
-  .invoice-list-card { padding: 12px !important; }
+  .invoice-list-card { padding: 12px !important; min-width: 0; max-width: 100%; }
+  .invoice-list-table { width: 100%; max-width: 100%; overflow-x: auto !important; }
+  .invoice-list-row { min-width: 1150px; }
   .invoice-list-header { align-items: flex-start; flex-direction: column; gap: 10px; }
   .invoice-header-actions { width: 100%; display: flex; flex-wrap: wrap; gap: 8px; }
   .invoice-actions {

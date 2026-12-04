@@ -637,7 +637,7 @@ function Invoice() {
             Loading invoice...
           </div>
         ) : (
-          <div className="invoice-paper">
+          <div className={`invoice-paper${bookingInfo ? " has-parcel-label" : ""}`}>
             <div className="invoice-header">
               <div className="company-area">
                 <div className="company-name">
@@ -886,6 +886,16 @@ function Invoice() {
                 আপনার একটি রিভিউ আমাদের ইনবক্সে পাঠান
               </div>
             </div>
+
+            {bookingInfo && (
+              <div className="invoice-parcel-label">
+                <div className="invoice-parcel-brand">Big Collection BD</div>
+                <div className="invoice-parcel-id">
+                  <span>Merchant Order ID:</span>
+                  <strong>{selectedSale.invoice_no}</strong>
+                </div>
+              </div>
+            )}
           </div>
         )}
       </div>

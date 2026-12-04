@@ -123,6 +123,7 @@
 }
 
 .invoice-paper {
+  position: relative;
   width: 210mm;
   min-height: 297mm;
   margin: 0 auto;
@@ -131,6 +132,48 @@
   background: #fff;
   border: 1px solid #bbb;
   overflow: hidden;
+}
+
+.invoice-paper.has-parcel-label {
+  padding-bottom: 28mm;
+}
+
+.invoice-parcel-label {
+  position: absolute;
+  left: 8mm;
+  right: 8mm;
+  bottom: 8mm;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  text-align: center;
+  color: #142b4d;
+}
+
+.invoice-parcel-brand {
+  font-size: 24px;
+  line-height: 1.1;
+  font-weight: 800;
+}
+
+.invoice-parcel-id {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 5px 16px;
+  border-radius: 999px;
+  background: #142b4d;
+  color: #fff;
+  font-size: 16px;
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+.invoice-parcel-id strong {
+  color: #ffdf00;
+  font-weight: 800;
 }
 
 .invoice-header {
@@ -469,5 +512,15 @@
   .invoice-actions,
   .no-print {
     display: none !important;
+  }
+}
+
+@media print {
+  .invoice-paper.has-parcel-label {
+    padding-bottom: 28mm !important;
+  }
+
+  .invoice-parcel-label {
+    bottom: 8mm !important;
   }
 }

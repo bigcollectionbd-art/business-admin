@@ -92,6 +92,8 @@ nav {
 /* Main */
 
 .main-content {
+  min-width: 0;
+  box-sizing: border-box;
   margin-left: 250px;
   width: calc(100% - 250px);
   min-height: 100vh;

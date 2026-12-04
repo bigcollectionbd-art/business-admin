@@ -566,18 +566,19 @@
 }
 
 
-/* Invoices page only: consistent black action buttons with white labels. */
-.invoice-page button,
-.invoice-page button:hover,
-.invoice-page button:focus,
-.invoice-page button:active,
-.invoice-page button:disabled {
+/* Invoices page only: black styling for standard action buttons.
+   Preserve Back, Print Invoice, and Pathao Booking/Already Book brand colors. */
+.invoice-page button:not(.secondary-button):not(.print-button):not(.pathao-book-button),
+.invoice-page button:not(.secondary-button):not(.print-button):not(.pathao-book-button):hover,
+.invoice-page button:not(.secondary-button):not(.print-button):not(.pathao-book-button):focus,
+.invoice-page button:not(.secondary-button):not(.print-button):not(.pathao-book-button):active,
+.invoice-page button:not(.secondary-button):not(.print-button):not(.pathao-book-button):disabled {
   background: #111 !important;
   background-color: #111 !important;
   color: #fff !important;
   border-color: #111 !important;
 }
 
-.invoice-page button svg {
+.invoice-page button:not(.secondary-button):not(.print-button):not(.pathao-book-button) svg {
   color: #fff !important;
 }

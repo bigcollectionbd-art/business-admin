@@ -515,6 +515,7 @@ function Invoice() {
           </button>
 
           <button
+            className="pathao-book-button"
             type="button"
             onClick={() => {
               setBookingError("");

@@ -4,14 +4,14 @@ import { PackageCheck, Truck, Clock3, PauseCircle, RotateCcw, CheckCircle2, Refr
 import "./PathaoLivePanel.css";
 
 const groups = [
-  { key: "pending", title: "Pickup বাকি", desc: "বুকিং হয়েছে, এখনো সংগ্রহ হয়নি", icon: Clock3 },
-  { key: "cancelled", title: "Pickup Cancelled", desc: "Pickup বাতিল হয়েছে—আলাদা করে দেখানো হচ্ছে", icon: XCircle },
-  { key: "picked", title: "Pickup সম্পন্ন", desc: "Pathao পার্সেল সংগ্রহ করেছে", icon: PackageCheck },
-  { key: "transit", title: "In Transit", desc: "পার্সেল গন্তব্যের পথে", icon: Truck },
-  { key: "hold", title: "Hold-এ আছে", desc: "ডেলিভারি সাময়িকভাবে আটকে আছে", icon: PauseCircle },
-  { key: "assigned", title: "ডেলিভারির জন্য অ্যাসাইন", desc: "রাইডার/ডেলিভারি হাবে আছে—এখনো Delivered নয়", icon: Truck },
-  { key: "delivered", title: "ডেলিভারি সম্পন্ন", desc: "কাস্টমারের কাছে পৌঁছেছে", icon: CheckCircle2 },
-  { key: "returned", title: "ফেরত / Return", desc: "Merchant-এর কাছে ফেরত পৌঁছানো পর্যন্ত আপডেট", icon: RotateCcw },
+  { key: "pending", title: "Pickup Pending", desc: "বুকিং সম্পন্ন, পার্সেল সংগ্রহের অপেক্ষায়।", icon: Clock3 },
+  { key: "picked", title: "Picked Up", desc: "Pathao পার্সেল সংগ্রহ করেছে।", icon: PackageCheck },
+  { key: "transit", title: "In Transit", desc: "পার্সেল গন্তব্যের পথে রয়েছে।", icon: Truck },
+  { key: "hold", title: "On Hold", desc: "ডেলিভারি সাময়িকভাবে স্থগিত রয়েছে।", icon: PauseCircle },
+  { key: "assigned", title: "Assigned for Delivery", desc: "পার্সেল ডেলিভারির জন্য রাইডারকে দেওয়া হয়েছে।", icon: Truck },
+  { key: "delivered", title: "Delivered", desc: "পার্সেল সফলভাবে কাস্টমারের কাছে পৌঁছেছে।", icon: CheckCircle2 },
+  { key: "returned", title: "Return", desc: "পার্সেল ফেরত পাঠানোর প্রক্রিয়ায় রয়েছে।", icon: RotateCcw },
+  { key: "cancelled", title: "Pickup Cancelled", desc: "পার্সেল সংগ্রহের বুকিং বাতিল হয়েছে।", icon: XCircle },
 ];
 
 function classify(parcel) {
@@ -225,7 +225,7 @@ export default function PathaoLivePanel() {
     {error && <div className="pathao-error"><AlertCircle size={17}/>{error}</div>}
     <div className="pathao-live-grid">
       {groups.map(g => { const Icon = g.icon; return <button type="button" key={g.key} className={"pathao-status-card pathao-" + g.key} onClick={() => { setSelected({ group: g }); setActiveParcel(null); }}>
-        <span className="pathao-card-icon"><Icon size={20}/></span><strong>{loading || error ? "—" : counts[g.key] ?? 0}</strong><b>{g.title}</b><small>{g.desc}</small><span className="pathao-card-action">পার্সেল দেখুন →</span>
+        <span className="pathao-card-icon"><Icon size={20}/></span><strong>{loading || error ? "—" : counts[g.key] ?? 0}</strong><b>{g.title}</b><small>{g.desc}</small><span className="pathao-card-action">View Parcels →</span>
       </button>; })}
     </div>
     {selected && <div className="pathao-modal-backdrop" onClick={closeDetails}>

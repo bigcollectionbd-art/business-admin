@@ -4,14 +4,14 @@ import { PackageCheck, Truck, Clock3, PauseCircle, RotateCcw, CheckCircle2, Refr
 import "./PathaoLivePanel.css";
 
 const groups = [
-  { key: "pending", title: "Pickup Pending", desc: "বুকিং সম্পন্ন হয়েছে, পার্সেল সংগ্রহের অপেক্ষায় রয়েছে", icon: Clock3 },
-  { key: "cancelled", title: "Pickup Cancelled", desc: "পার্সেল সংগ্রহের বুকিং বাতিল করা হয়েছে", icon: XCircle },
-  { key: "picked", title: "Picked Up", desc: "কুরিয়ার কর্তৃপক্ষ পার্সেল সংগ্রহ করেছে", icon: PackageCheck },
-  { key: "transit", title: "In Transit", desc: "পার্সেল গন্তব্যের পথে রয়েছে", icon: Truck },
-  { key: "hold", title: "On Hold", desc: "ডেলিভারি কার্যক্রম সাময়িকভাবে স্থগিত রয়েছে", icon: PauseCircle },
-  { key: "assigned", title: "Assigned for Delivery", desc: "পার্সেল রাইডার বা ডেলিভারি হাবে রয়েছে, এখনো গ্রাহকের কাছে পৌঁছায়নি", icon: Truck },
-  { key: "delivered", title: "Delivered", desc: "পার্সেল সফলভাবে গ্রাহকের কাছে পৌঁছে দেওয়া হয়েছে", icon: CheckCircle2 },
-  { key: "returned", title: "Return", desc: "প্রেরকের কাছে ফেরত পৌঁছানো পর্যন্ত অগ্রগতি দেখানো হবে", icon: RotateCcw },
+  { key: "pending", title: "Pickup Pending", desc: "বুকিং সম্পন্ন, পার্সেল সংগ্রহের অপেক্ষায়।", icon: Clock3 },
+  { key: "cancelled", title: "Pickup Cancelled", desc: "পার্সেল সংগ্রহের বুকিং বাতিল হয়েছে।", icon: XCircle },
+  { key: "picked", title: "Picked Up", desc: "Pathao পার্সেল সংগ্রহ করেছে।", icon: PackageCheck },
+  { key: "transit", title: "In Transit", desc: "পার্সেল গন্তব্যের পথে রয়েছে।", icon: Truck },
+  { key: "hold", title: "On Hold", desc: "ডেলিভারি সাময়িকভাবে স্থগিত রয়েছে।", icon: PauseCircle },
+  { key: "assigned", title: "Assigned for Delivery", desc: "পার্সেল ডেলিভারির জন্য রাইডারকে দেওয়া হয়েছে।", icon: Truck },
+  { key: "delivered", title: "Delivered", desc: "পার্সেল সফলভাবে কাস্টমারের কাছে পৌঁছেছে।", icon: CheckCircle2 },
+  { key: "returned", title: "Return", desc: "পার্সেল ফেরত পাঠানোর প্রক্রিয়ায় রয়েছে।", icon: RotateCcw },
 ];
 
 function classify(parcel) {

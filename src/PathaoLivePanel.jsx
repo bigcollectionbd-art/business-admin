@@ -71,9 +71,6 @@ export default function PathaoLivePanel() {
     setLoading(true);
     setError("");
     try {
-      const since = new Date();
-      since.setDate(since.getDate() - 30);
-
       async function fetchEveryPage(table, columns, orderColumn) {
         const all = [];
         let from = 0;
@@ -124,12 +121,8 @@ export default function PathaoLivePanel() {
         items = itemData || [];
       }
 
-      const activeOrRecent = allParcels.filter((p) => {
-        const booked = p.booked_at || p.created_at;
-        const awaitingMerchantReturn = classify(p) === "returned" && !isReturnedToMerchant(p);
-        return awaitingMerchantReturn || !booked || new Date(booked) >= since || !["delivered", "returned", "cancelled"].includes(classify(p));
-      });
-      setParcels(activeOrRecent);
+      // Show every saved Pathao parcel in the dashboard; do not hide completed parcels by age.
+      setParcels(allParcels);
       setHistory(allHistory);
       setSaleItems(items);
       setLastSync(new Date());

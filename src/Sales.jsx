@@ -881,9 +881,6 @@ function Sales() {
     </div>
   </div>
 
-  <small>
-    এই শর্তগুলো সম্পূর্ণ ইনভয়েসের জন্য সংরক্ষিত থাকবে।
-  </small>
 </div>
 
             <div className="sale-summary">
